@@ -5,25 +5,34 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   
-  /* Elegant Dark Color Palette */
-  --color-bg-main: #0c0d10;
-  --color-bg-nav: #12141a;
-  --color-bg-sidebar: #0f1115;
-  --color-bg-stage: #1a1c23;
-  --color-border-subtle: rgba(255, 255, 255, 0.05);
-  --color-border-strong: rgba(255, 255, 255, 0.1);
+  --color-brand: #165DFF;
+  --color-brand-hover: #4080FF;
+  --color-brand-active: #0E42D2;
+  
+  --color-bg-1: #F2F3F5;
+  --color-bg-2: #FFFFFF;
+  --color-bg-3: #F2F3F5;
+  --color-bg-white: #FFFFFF;
+  
+  --color-border: #E5E6EB;
+  --color-border-hover: #C9CDD4;
+  
+  --color-text-1: #1D2129;
+  --color-text-2: #4E5969;
+  --color-text-3: #86909C;
+  --color-text-4: #C9CDD4;
 }
 
-body {
-  font-family: var(--font-sans);
-  background-color: var(--color-bg-main);
-  color: #94a3b8; /* slate-400 equivalent */
+@layer base {
+  body {
+    @apply bg-bg-1 text-text-1 font-sans antialiased;
+  }
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -31,19 +40,60 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
+  background: #C9CDD4;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: #86909C;
 }
 
-/* Utilities for the metadata feel */
-.meta-label {
-  @apply text-[12px] uppercase text-slate-500 font-bold tracking-widest mb-1.5;
+/* Arco Design Component Mockups */
+.arco-card {
+  @apply bg-bg-2 border border-border rounded-lg transition-all duration-200 shadow-[0_2px_5px_rgba(0,0,0,0.02)];
 }
 
-.meta-value-mono {
-  @apply bg-black/40 border border-white/10 rounded p-2 text-xs font-mono text-blue-400;
+.arco-card-header {
+  @apply px-4 py-3 border-b border-border flex items-center justify-between text-sm font-medium;
+}
+
+.arco-card-body {
+  @apply p-4;
+}
+
+.arco-btn {
+  @apply inline-flex items-center justify-center px-4 py-2 rounded text-sm font-medium transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.arco-btn-primary {
+  @apply bg-brand hover:bg-brand-hover active:bg-brand-active text-white;
+}
+
+.arco-btn-secondary {
+  @apply bg-bg-3 hover:bg-[#353536] text-text-1 border border-border;
+}
+
+.arco-btn-outline {
+  @apply border border-border hover:bg-bg-3 text-text-2 hover:text-text-1;
+}
+
+.arco-btn-icon {
+  @apply p-2 rounded hover:bg-bg-3 text-text-2 hover:text-text-1 transition-colors;
+}
+
+.arco-tag {
+  @apply px-2 py-0.5 rounded text-[12px] font-medium inline-flex items-center gap-1;
+}
+
+.arco-tag-blue { @apply bg-[#165DFF20] text-[#4080FF] border border-[#165DFF40]; }
+.arco-tag-green { @apply bg-[#00B42A20] text-[#27C346] border border-[#00B42A40]; }
+.arco-tag-orange { @apply bg-[#FF7D0020] text-[#FF9A2E] border border-[#FF7D0040]; }
+.arco-tag-red { @apply bg-[#F53F3F20] text-[#F76560] border border-[#F53F3F40]; }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

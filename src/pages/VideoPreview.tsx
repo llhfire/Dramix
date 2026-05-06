@@ -61,32 +61,32 @@ export const VideoPreview = () => {
         {/* Left Side: Video Player & Assets */}
         <div className="lg:col-span-3 space-y-6">
           {/* Main Player */}
-          <div className="bg-black rounded-3xl overflow-hidden aspect-video relative group shadow-2xl shadow-blue-900/20 border border-white/5">
+          <div className="bg-black rounded-2xl overflow-hidden aspect-video relative group shadow-lg border border-border">
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             
             {/* Mock Video Content */}
-            <div className="w-full h-full flex items-center justify-center bg-[#12141a]">
+            <div className="w-full h-full flex items-center justify-center bg-black">
                <div className="text-center space-y-4">
-                  <div className="w-20 h-20 bg-blue-600/20 rounded-full flex items-center justify-center mx-auto border border-blue-500/30">
-                    <Play size={32} className="text-blue-500 fill-current" />
+                  <div className="w-20 h-20 bg-brand/20 rounded-full flex items-center justify-center mx-auto border border-brand/30">
+                    <Play size={32} className="text-brand fill-current" />
                   </div>
-                  <p className="text-slate-500 font-mono text-xs uppercase tracking-widest">
+                  <p className="text-white/50 font-mono text-xs uppercase tracking-widest">
                     正在播放: {currentEp.title} | {activeShot.label}
                   </p>
                </div>
             </div>
 
             {/* Controls */}
-            <div className="absolute bottom-0 left-0 right-0 p-6 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity">
+            <div className="absolute bottom-0 left-0 right-0 p-6 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity z-10 backdrop-blur-sm bg-black/20">
               <div className="flex items-center gap-6">
-                <button onClick={() => setIsPlaying(!isPlaying)} className="text-white hover:text-blue-400">
+                <button onClick={() => setIsPlaying(!isPlaying)} className="text-white hover:text-brand">
                   {isPlaying ? <Pause size={24} /> : <Play size={24} />}
                 </button>
-                <div className="flex items-center gap-4 text-xs font-mono text-slate-300">
+                <div className="flex items-center gap-4 text-[11px] font-mono text-white/70">
                   <span>{activeShot.time}</span>
                   <div className="w-64 h-1 bg-white/20 rounded-full overflow-hidden">
                     <div 
-                      className="h-full bg-blue-600 transition-all duration-500" 
+                      className="h-full bg-brand transition-all duration-500" 
                       style={{ width: `${(activeShotId / SHOTS.length) * 100}%` }} 
                     />
                   </div>
@@ -101,19 +101,19 @@ export const VideoPreview = () => {
           </div>
 
           {/* Shots Timeline */}
-          <div className="bg-[#12141a]/50 p-1 rounded-2xl border border-white/5 flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <div className="bg-bg-2 p-1 rounded-xl border border-border flex items-center gap-1 overflow-x-auto no-scrollbar shadow-sm">
             {SHOTS.map(s => (
               <button
                 key={s.id}
                 onClick={() => setActiveShotId(s.id)}
                 className={cn(
-                  "px-6 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap border mt-1 mb-1 first:ml-1 last:mr-1",
+                  "px-6 py-2.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap border my-1 first:ml-1 last:mr-1",
                   activeShotId === s.id 
-                    ? "bg-blue-600 border-blue-400 text-white shadow-lg shadow-blue-600/20" 
-                    : "bg-black/20 border-white/5 text-slate-500 hover:border-white/20 hover:text-slate-300"
+                    ? "bg-brand border-brand text-white shadow-md shadow-brand/20 font-bold" 
+                    : "bg-bg-1 border-border text-text-3 hover:border-text-4 hover:text-text-1"
                 )}
               >
-                {s.label} <span className="ml-2 font-mono opacity-50">{s.time}</span>
+                {s.label} <span className={cn("ml-2 font-mono opacity-50", activeShotId === s.id ? "text-white" : "")}>{s.time}</span>
               </button>
             ))}
           </div>
@@ -121,23 +121,25 @@ export const VideoPreview = () => {
           {/* Asset Tracking Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
-              { label: '角色 (Roles)', icon: Users, data: activeShot.roles, color: 'text-blue-400' },
-              { label: '场景 (Scenes)', icon: Map, data: activeShot.scenes, color: 'text-purple-400' },
-              { label: '道具 (Props)', icon: Box, data: activeShot.props, color: 'text-orange-400' }
+              { label: '角色', icon: Users, data: activeShot.roles, color: 'text-brand', bgColor: 'bg-brand/5' },
+              { label: '场景', icon: Map, data: activeShot.scenes, color: 'text-purple-600', bgColor: 'bg-purple-600/5' },
+              { label: '道具', icon: Box, data: activeShot.props, color: 'text-orange-600', bgColor: 'bg-orange-600/5' }
             ].map(col => (
-              <div key={col.label} className="bg-[#12141a] border border-white/5 rounded-3xl p-6 shadow-lg shadow-black/20">
-                <h4 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-5 flex items-center gap-2">
-                  <col.icon size={14} className={col.color} />
+              <div key={col.label} className="arco-card p-6">
+                <h4 className="text-[11px] font-bold text-text-3 uppercase tracking-widest mb-4 flex items-center gap-2">
+                  <div className={cn("w-6 h-6 rounded flex items-center justify-center", col.bgColor, col.color)}>
+                    <col.icon size={14} />
+                  </div>
                   {col.label}
                 </h4>
                 <div className="space-y-2">
                   {col.data.length > 0 ? col.data.map(item => (
-                    <div key={item} className="group relative overflow-hidden text-xs text-white bg-white/5 px-4 py-3 rounded-xl border border-white/5 hover:border-blue-500/30 transition-all">
-                      <div className="absolute inset-0 bg-blue-600/0 group-hover:bg-blue-600/5 transition-all" />
+                    <div key={item} className="group relative overflow-hidden text-xs text-text-1 bg-bg-1 px-4 py-3 rounded-lg border border-border hover:border-brand/30 transition-all">
+                      <div className="absolute inset-0 bg-brand/0 group-hover:bg-brand/5 transition-all" />
                       <span className="relative z-10">{item}</span>
                     </div>
                   )) : (
-                    <div className="text-[10px] text-slate-700 italic px-4 py-3 border border-dashed border-white/5 rounded-xl">
+                    <div className="text-[11px] text-text-4 italic px-4 py-3 border border-dashed border-border rounded-lg">
                       暂无相关资产
                     </div>
                   )}
@@ -150,9 +152,9 @@ export const VideoPreview = () => {
         {/* Right Side: AI Review & Episode List */}
         <div className="space-y-6">
           {/* Episode Selector */}
-          <div className="bg-[#12141a] border border-white/5 rounded-3xl p-6 shadow-xl">
-            <h3 className="text-xs font-bold text-white uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
-              <Play size={14} className="text-blue-500" />
+          <div className="arco-card p-6 shadow-md">
+            <h3 className="text-xs font-bold text-text-1 uppercase tracking-wider mb-4 flex items-center gap-2">
+              <Play size={14} className="text-brand" />
               剧集成片列表
             </h3>
             <div className="space-y-2">
@@ -161,20 +163,20 @@ export const VideoPreview = () => {
                   key={ep.id}
                   onClick={() => setCurrentEp(ep)}
                   className={cn(
-                    "w-full p-4 rounded-xl border flex items-center justify-between transition-all text-left",
+                    "w-full p-4 rounded-lg border flex items-center justify-between transition-all text-left",
                     currentEp.id === ep.id 
-                      ? "bg-blue-600/10 border-blue-500/50" 
-                      : "bg-black/20 border-white/5 hover:border-white/10"
+                      ? "bg-brand/5 border-brand shadow-sm" 
+                      : "bg-bg-1 border-border hover:border-text-4"
                   )}
                 >
                   <div className="space-y-1">
-                    <p className={cn("text-xs font-bold uppercase", currentEp.id === ep.id ? "text-white" : "text-slate-400")}>
+                    <p className={cn("text-xs font-bold uppercase", currentEp.id === ep.id ? "text-text-1" : "text-text-3")}>
                       {ep.title}
                     </p>
-                    <p className="text-[10px] font-mono text-slate-600 tracking-tighter">{ep.duration} | 1080P</p>
+                    <p className="text-[10px] font-mono text-text-4 tracking-tighter">{ep.duration} | 1080P</p>
                   </div>
                   {ep.status === 'ready' ? (
-                    <CheckCircle2 size={16} className="text-emerald-500" />
+                    <CheckCircle2 size={16} className="text-green-600" />
                   ) : (
                     <Sparkles size={16} className="text-purple-500 animate-pulse" />
                   )}
@@ -184,32 +186,33 @@ export const VideoPreview = () => {
           </div>
 
           {/* AI Review Panel */}
-          <div className="bg-[#12141a] border border-white/5 rounded-3xl p-6 relative overflow-hidden group">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-purple-600/5 rounded-full -mr-16 -mt-16 blur-2xl group-hover:bg-purple-600/10 transition-all" />
-            <h3 className="text-xs font-bold text-white uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
-              <Brain size={16} className="text-purple-500" />
+          <div className="arco-card p-6 relative overflow-hidden group">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full -mr-16 -mt-16 blur-2xl transition-all" />
+            <h3 className="text-xs font-bold text-text-1 uppercase tracking-wider mb-6 flex items-center gap-2">
+              <Brain size={16} className="text-purple-600" />
               AI 智能审阅汇报
             </h3>
             <div className="space-y-4">
               {AI_REVIEWS.map((review, i) => (
                 <div key={i} className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{review.category}</span>
-                    {review.type === 'success' ? <CheckCircle2 size={12} className="text-emerald-500" /> : <AlertCircle size={12} className="text-orange-500" />}
+                    <span className="text-[10px] font-bold text-text-3 uppercase tracking-widest">{review.category}</span>
+                    {review.type === 'success' ? <CheckCircle2 size={12} className="text-green-600" /> : <AlertCircle size={12} className="text-orange-500" />}
                   </div>
-                  <p className="text-xs text-slate-400 leading-relaxed bg-black/40 p-3 rounded-xl border border-white/5">
+                  <p className="text-xs text-text-2 leading-relaxed bg-bg-1 p-3 rounded-lg border border-border">
                     {review.content}
                   </p>
                 </div>
               ))}
             </div>
             
-            <button className="w-full mt-6 py-3 rounded-xl bg-blue-600 text-white text-[10px] font-black uppercase tracking-[0.2em] hover:bg-blue-700 transition-all shadow-lg shadow-blue-900/20">
+            <button className="arco-btn arco-btn-primary w-full h-11 mt-6 text-[11px] font-bold uppercase tracking-wider shadow-md shadow-brand/20">
                按审阅意见优化 (Auto-Fix)
             </button>
           </div>
         </div>
       </div>
     </div>
+
   );
 };
